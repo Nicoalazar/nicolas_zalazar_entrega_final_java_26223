@@ -1,0 +1,59 @@
+package com.ejemplo.articulos.controller;
+
+import com.ejemplo.articulos.model.Articulo;
+import com.ejemplo.articulos.service.ArticuloService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/articulos")
+@CrossOrigin(origins = "*")
+public class ArticuloController {
+
+    private final ArticuloService articuloService;
+
+    @Autowired
+    public ArticuloController(ArticuloService articuloService) {
+        this.articuloService = articuloService;
+    }
+
+    @GetMapping
+    public List<Articulo> listar() {
+        return articuloService.listarArticulos();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Articulo> obtenerPorId(@PathVariable Long id) {
+        Optional<Articulo> Articulo = articuloService.obtenerArticuloPorId(id);
+        if (Articulo.isPresent()) {
+            return ResponseEntity.ok(Articulo.get());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @PostMapping
+    public Articulo crear(@RequestBody Articulo articulo) {
+        return articuloService.guardarArticulo(articulo);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Articulo> actualizar(@PathVariable Long id, @RequestBody Articulo Articulo) {
+        if (articuloService.obtenerArticuloPorId(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(articuloService.actualizarArticulo(id, Articulo));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        if (articuloService.obtenerArticuloPorId(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        articuloService.eliminarArticulo(id);
+        return ResponseEntity.noContent().build();
+    }
+}
