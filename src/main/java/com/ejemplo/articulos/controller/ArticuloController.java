@@ -28,9 +28,9 @@ public class ArticuloController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Articulo> obtenerPorId(@PathVariable Long id) {
-        Optional<Articulo> Articulo = articuloService.obtenerArticuloPorId(id);
-        if (Articulo.isPresent()) {
-            return ResponseEntity.ok(Articulo.get());
+        Optional<Articulo> articulo = articuloService.obtenerArticuloPorId(id);
+        if (articulo.isPresent()) {
+            return ResponseEntity.ok(articulo.get());
         }
         return ResponseEntity.notFound().build();
     }
@@ -41,11 +41,11 @@ public class ArticuloController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Articulo> actualizar(@PathVariable Long id, @RequestBody Articulo Articulo) {
+    public ResponseEntity<Articulo> actualizar(@PathVariable Long id, @RequestBody Articulo articulo) {
         if (articuloService.obtenerArticuloPorId(id).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(articuloService.actualizarArticulo(id, Articulo));
+        return ResponseEntity.ok(articuloService.actualizarArticulo(id, articulo));
     }
 
     @DeleteMapping("/{id}")
