@@ -13,13 +13,23 @@ public class Producto {
     private String nombre;
     private Double precio;
 
-    public Producto() {
+    @Column(length = 1000)
+    private String descripcion;
+
+    private String imagenUrl;
+    private Integer stock;
+
+    public Producto(){
+
     }
 
-    public Producto(Long id, String nombre, Double precio) {
+    public Producto(Long id, String nombre, Double precio, String descripcion, String imagenUrl, Integer stock) {
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;
+        this.descripcion = descripcion;
+        this.imagenUrl = imagenUrl;
+        this.stock = stock;
     }
 
     public Long getId() {
@@ -44,5 +54,29 @@ public class Producto {
 
     public void setPrecio(Double precio) {
         this.precio = precio;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public String getImagenUrl() {
+        return imagenUrl;
+    }
+
+    public void setImagenUrl(String imagenUrl) {
+        this.imagenUrl = imagenUrl;
+    }
+
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 }
