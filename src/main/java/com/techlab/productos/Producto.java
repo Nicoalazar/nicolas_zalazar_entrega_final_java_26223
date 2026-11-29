@@ -1,11 +1,11 @@
-package com.ejemplo.articulos.model;
+package com.techlab.productos;
 
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "articulo")
+@Table(name = "producto")
 
-public class Articulo {
+public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -13,10 +13,10 @@ public class Articulo {
     private String nombre;
     private Double precio;
 
-    public Articulo() {
+    public Producto() {
     }
 
-    public Articulo(Long id, String nombre, Double precio) {
+    public Producto(Long id, String nombre, Double precio) {
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;

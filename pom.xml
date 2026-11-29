@@ -8,8 +8,8 @@
 		<version>3.5.16</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.ejemplo</groupId>
-	<artifactId>articulo-api-mysql</artifactId>
+	<groupId>com.techlab</groupId>
+	<artifactId>techlab-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

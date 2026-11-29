@@ -1,10 +1,10 @@
-package com.ejemplo.articulos;
+package com.techlab;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ArticuloApiApplicationTests {
+class TechlabApplicationTests {
 
 	@Test
 	void contextLoads() {
