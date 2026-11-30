@@ -8,9 +8,9 @@ public interface ProductoService {
 
     Optional<Producto> obtenerProductoPorId(Long id);
 
-    Producto guardarProducto(Producto producto);
+    Producto guardarProducto(ProductoRequest request);
 
-    Producto actualizarProducto(Long id, Producto producto);
+    Producto actualizarProducto(Long id, ProductoRequest request);
 
     void eliminarProducto(Long id);
 }

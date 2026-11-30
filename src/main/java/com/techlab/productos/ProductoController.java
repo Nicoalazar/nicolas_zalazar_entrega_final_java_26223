@@ -34,16 +34,16 @@ public class ProductoController {
     }
 
     @PostMapping
-    public Producto crear(@RequestBody Producto producto) {
-        return productoService.guardarProducto(producto);
+    public Producto crear(@RequestBody ProductoRequest request) {
+        return productoService.guardarProducto(request);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody Producto producto) {
+    public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody ProductoRequest request) {
         if (productoService.obtenerProductoPorId(id).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(productoService.actualizarProducto(id, producto));
+        return ResponseEntity.ok(productoService.actualizarProducto(id, request));
     }
 
     @DeleteMapping("/{id}")

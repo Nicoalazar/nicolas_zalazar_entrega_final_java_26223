@@ -1,11 +1,12 @@
 package com.techlab.productos;
 
+import com.techlab.categorias.Categoria;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "producto")
-
 public class Producto {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,8 +20,11 @@ public class Producto {
     private String imagenUrl;
     private Integer stock;
 
-    public Producto(){
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
+    public Producto() {
     }
 
     public Producto(Long id, String nombre, Double precio, String descripcion, String imagenUrl, Integer stock) {
@@ -78,5 +82,13 @@ public class Producto {
 
     public void setStock(Integer stock) {
         this.stock = stock;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 }
