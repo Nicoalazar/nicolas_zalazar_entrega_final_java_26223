@@ -1,6 +1,7 @@
 package com.techlab.productos;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +25,12 @@ public class ProductoController {
         return productoService.listarProductos();
     }
 
+    // GET /api/productos/buscar?nombre=cafe
+    @GetMapping("/buscar")
+    public List<Producto> buscar(@RequestParam String nombre) {
+        return productoService.buscarPorNombre(nombre);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Producto> obtenerPorId(@PathVariable Long id) {
         Optional<Producto> producto = productoService.obtenerProductoPorId(id);
@@ -34,8 +41,8 @@ public class ProductoController {
     }
 
     @PostMapping
-    public Producto crear(@RequestBody ProductoRequest request) {
-        return productoService.guardarProducto(request);
+    public ResponseEntity<Producto> crear(@RequestBody ProductoRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(productoService.guardarProducto(request));
     }
 
     @PutMapping("/{id}")

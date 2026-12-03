@@ -8,6 +8,8 @@ public interface ProductoService {
 
     Optional<Producto> obtenerProductoPorId(Long id);
 
+    List<Producto> buscarPorNombre(String nombre);
+
     Producto guardarProducto(ProductoRequest request);
 
     Producto actualizarProducto(Long id, ProductoRequest request);

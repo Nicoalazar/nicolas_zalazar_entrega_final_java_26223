@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-
 public class ProductoServiceImpl implements ProductoService {
 
     private final ProductoRepository productoRepository;
@@ -32,9 +31,13 @@ public class ProductoServiceImpl implements ProductoService {
     }
 
     @Override
+    public List<Producto> buscarPorNombre(String nombre) {
+        return productoRepository.findByNombreContainingIgnoreCase(nombre);
+    }
+
+    @Override
     public Producto guardarProducto(ProductoRequest request) {
         Producto producto = aEntidad(request);
-
         return productoRepository.save(producto);
     }
 
@@ -51,6 +54,7 @@ public class ProductoServiceImpl implements ProductoService {
     }
 
     private Producto aEntidad(ProductoRequest request) {
+        validar(request);
         Categoria categoria = categoriaService.obtenerCategoriaPorId(request.categoriaId())
                 .orElseThrow(() -> new IllegalArgumentException(
                         "No existe categoria con id " + request.categoriaId()));
@@ -62,5 +66,21 @@ public class ProductoServiceImpl implements ProductoService {
         producto.setImagenUrl(request.imagenUrl());
         producto.setCategoria(categoria);
         return producto;
+    }
+
+    // Reglas de negocio: si algo no se cumple, el ManejadorGlobalExcepciones responde 400
+    private void validar(ProductoRequest request) {
+        if (request.nombre() == null || request.nombre().isBlank()) {
+            throw new IllegalArgumentException("El nombre del producto es obligatorio");
+        }
+        if (request.precio() == null || request.precio() < 0) {
+            throw new IllegalArgumentException("El precio es obligatorio y no puede ser negativo");
+        }
+        if (request.stock() == null || request.stock() < 0) {
+            throw new IllegalArgumentException("El stock es obligatorio y no puede ser negativo");
+        }
+        if (request.categoriaId() == null) {
+            throw new IllegalArgumentException("El producto debe indicar el categoriaId");
+        }
     }
 }
