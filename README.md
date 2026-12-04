@@ -4,7 +4,7 @@ API REST para la gestión de **productos**, **categorías**, **usuarios** y **pe
 
 Proyecto realizado como **entrega final** del curso **Back-End Java** de Talento Tech. Es la evolución de la [preentrega de consola](https://github.com/Nicoalazar/techlab-gestion-java): las mismas ideas (services, validación de stock en dos fases, precio histórico) ahora con base de datos y HTTP.
 
-📹 **Video de las pruebas:** _(link de YouTube pendiente)_
+📹 **Video de las pruebas:** https://youtu.be/N_QHHEx2crM
 
 ## Tecnologías
 
